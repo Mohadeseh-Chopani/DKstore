@@ -1,8 +1,8 @@
-package com.example.digikala.view
+package com.example.digikala.ui.viewModel
 
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.digikala.data.models.category.CategoriesData
+import com.example.digikala.domain.models.category.CategoriesData
 import com.example.digikala.data.repository.CategoriesRepositoryImp
 import com.example.digikala.utils.NetworkState
 import kotlinx.coroutines.flow.MutableStateFlow

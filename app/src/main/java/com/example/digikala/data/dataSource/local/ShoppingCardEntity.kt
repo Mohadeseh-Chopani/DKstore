@@ -1,10 +1,9 @@
 package com.example.digikala.data.dataSource.local
 
-import androidx.room.Embedded
 import androidx.room.Entity
 import androidx.room.ForeignKey
 import androidx.room.PrimaryKey
-import com.example.digikala.data.models.product.Product
+import com.example.digikala.domain.models.product.Product
 
 @Entity (
     tableName = "shoppingCardDB",

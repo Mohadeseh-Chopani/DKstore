@@ -1,13 +1,12 @@
 package com.example.digikala.utils
 
 import androidx.compose.runtime.staticCompositionLocalOf
-import androidx.navigation.NavController
 import androidx.navigation.NavHostController
-import com.example.digikala.view.CategoriesViewModel
-import com.example.digikala.view.ProductViewModel
-import com.example.digikala.view.ProfileViewModel
-import com.example.digikala.view.SearchViewModel
-import com.example.digikala.view.ShoppingCardViewModel
+import com.example.digikala.ui.viewModel.CategoriesViewModel
+import com.example.digikala.ui.viewModel.ProductViewModel
+import com.example.digikala.ui.viewModel.ProfileViewModel
+import com.example.digikala.ui.viewModel.SearchViewModel
+import com.example.digikala.ui.viewModel.ShoppingCardViewModel
 
 object LocalProvider {
     val LocalProductViewModel = staticCompositionLocalOf<ProductViewModel> {

@@ -1,7 +1,7 @@
 package com.example.digikala.utils
 
 import androidx.room.TypeConverter
-import com.example.digikala.data.models.product.Product
+import com.example.digikala.domain.models.product.Product
 import com.google.gson.Gson
 
 class ProductConverter {

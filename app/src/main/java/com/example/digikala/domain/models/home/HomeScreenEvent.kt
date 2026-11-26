@@ -1,4 +1,4 @@
-package com.example.digikala.data.models.home
+package com.example.digikala.domain.models.home
 
 sealed interface HomeScreenEvent {
     object OnRetryClicked : HomeScreenEvent

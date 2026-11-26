@@ -2,9 +2,7 @@ package com.example.digikala.di
 
 import SessionManager
 import android.app.Application
-import androidx.room.Room
 import com.example.digikala.data.dataSource.local.AppDatabase
-import com.example.digikala.data.dataSource.local.Dao
 import com.example.digikala.data.dataSource.local.ShoppingCard.ProfileDataSourceImp
 import com.example.digikala.data.dataSource.local.ShoppingCard.ShoppingCardDataSourceImp
 import com.example.digikala.data.dataSource.remote.CategoriesDataSourceImp
@@ -17,13 +15,14 @@ import com.example.digikala.data.repository.ProductRepositoryImp
 import com.example.digikala.data.repository.ProfileRepositoryImp
 import com.example.digikala.data.repository.SearchRepositoryImp
 import com.example.digikala.data.repository.ShoppingCardRepositoryImp
-import com.example.digikala.network.StoreApiProvider
-import com.example.digikala.view.CategoriesViewModel
-import com.example.digikala.view.HomeViewModel
-import com.example.digikala.view.ProductViewModel
-import com.example.digikala.view.ProfileViewModel
-import com.example.digikala.view.SearchViewModel
-import com.example.digikala.view.ShoppingCardViewModel
+import com.example.digikala.data.network.StoreApiProvider
+import com.example.digikala.ui.viewModel.CategoriesViewModel
+import com.example.digikala.ui.viewModel.HomeViewModel
+import com.example.digikala.ui.viewModel.ProductViewModel
+import com.example.digikala.ui.viewModel.ProfileViewModel
+import com.example.digikala.ui.viewModel.SearchViewModel
+import com.example.digikala.ui.viewModel.ShoppingCardViewModel
+import com.example.digikala.ui.viewModel.MainViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
 import org.koin.androidx.viewmodel.dsl.viewModelOf
@@ -42,6 +41,9 @@ class MyApp: Application() {
 
             singleOf(AppDatabase::getDatabase)
             singleOf(AppDatabase::appDao)
+
+            //main
+            viewModelOf(::MainViewModel)
 
             //home page
             factoryOf(::HomePageDataSourceImp)

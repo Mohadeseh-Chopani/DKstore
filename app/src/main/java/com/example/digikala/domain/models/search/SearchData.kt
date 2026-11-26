@@ -1,17 +1,17 @@
-package com.example.digikala.data.models.search
+package com.example.digikala.domain.models.search
 
 import androidx.compose.runtime.MutableState
 import androidx.compose.runtime.mutableStateOf
-import com.example.digikala.data.models.product.Color
-import com.example.digikala.data.models.product.Digiclub
-import com.example.digikala.data.models.product.Digiplus2
-import com.example.digikala.data.models.product.Price2
-import com.example.digikala.data.models.product.Seller
-import com.example.digikala.data.models.product.ShipmentMethods
-import com.example.digikala.data.models.product.Statistics
-import com.example.digikala.data.models.product.Variant
-import com.example.digikala.data.models.product.VariantBadge
-import com.example.digikala.data.models.product.Warranty
+import com.example.digikala.domain.models.product.Color
+import com.example.digikala.domain.models.product.Digiclub
+import com.example.digikala.domain.models.product.Digiplus2
+import com.example.digikala.domain.models.product.Price2
+import com.example.digikala.domain.models.product.Seller
+import com.example.digikala.domain.models.product.ShipmentMethods
+import com.example.digikala.domain.models.product.Statistics
+import com.example.digikala.domain.models.product.Variant
+import com.example.digikala.domain.models.product.VariantBadge
+import com.example.digikala.domain.models.product.Warranty
 
 data class SearchData(
     val status: Int,

@@ -1,8 +1,8 @@
 package com.example.digikala.data.dataSource.remote
 
 import android.util.Log
-import com.example.digikala.data.models.home.HomePageData
-import com.example.digikala.network.StoreApiService
+import com.example.digikala.domain.models.home.HomePageData
+import com.example.digikala.data.network.StoreApiService
 import com.example.digikala.utils.ProcessJson
 import com.google.gson.Gson
 import kotlinx.coroutines.Dispatchers

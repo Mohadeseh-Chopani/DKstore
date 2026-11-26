@@ -1,8 +1,7 @@
 package com.example.digikala.utils
 
-import android.util.Log
 import com.example.digikala.data.dataSource.local.ShoppingCardEntity
-import com.example.digikala.data.models.product.ShoppingCardPrices
+import com.example.digikala.domain.models.product.ShoppingCardPrices
 import java.text.NumberFormat
 import java.util.Locale
 

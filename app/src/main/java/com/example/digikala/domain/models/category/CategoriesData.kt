@@ -1,4 +1,4 @@
-package com.example.digikala.data.models.category
+package com.example.digikala.domain.models.category
 
 data class CategoriesData(
     val status: Int,

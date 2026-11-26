@@ -1,4 +1,4 @@
-package com.example.digikala.data.models.product
+package com.example.digikala.domain.models.product
 
 data class AttributeInformationData (
     val status: Int,

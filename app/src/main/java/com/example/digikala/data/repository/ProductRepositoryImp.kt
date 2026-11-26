@@ -1,8 +1,8 @@
 package com.example.digikala.data.repository
 
 import com.example.digikala.data.dataSource.remote.ProductDataSourceImp
-import com.example.digikala.data.models.product.AttributeInformationData
-import com.example.digikala.data.models.product.ProductPageData
+import com.example.digikala.domain.models.product.AttributeInformationData
+import com.example.digikala.domain.models.product.ProductPageData
 import kotlinx.coroutines.flow.Flow
 
 class ProductRepositoryImp(val productDataSourceImp: ProductDataSourceImp): ProductRepository {

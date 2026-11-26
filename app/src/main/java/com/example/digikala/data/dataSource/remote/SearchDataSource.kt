@@ -1,6 +1,6 @@
 package com.example.digikala.data.dataSource.remote
 
-import com.example.digikala.data.models.search.SearchData
+import com.example.digikala.domain.models.search.SearchData
 import kotlinx.coroutines.flow.Flow
 import retrofit2.http.GET
 import retrofit2.http.Query

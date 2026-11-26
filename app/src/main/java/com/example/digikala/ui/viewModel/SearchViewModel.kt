@@ -1,17 +1,15 @@
-package com.example.digikala.view
+package com.example.digikala.ui.viewModel
 
 import android.util.Log
 import androidx.compose.runtime.mutableStateListOf
 import androidx.compose.runtime.mutableStateOf
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.digikala.data.models.search.SearchFilter
-import com.example.digikala.data.models.search.FilterOption
-import com.example.digikala.data.models.search.Filters
-import com.example.digikala.data.models.search.PriceRange
-import com.example.digikala.data.models.search.ProductsItem
-import com.example.digikala.data.models.search.Result
-import com.example.digikala.data.models.search.SearchData
+import com.example.digikala.domain.models.search.SearchFilter
+import com.example.digikala.domain.models.search.FilterOption
+import com.example.digikala.domain.models.search.ProductsItem
+import com.example.digikala.domain.models.search.Result
+import com.example.digikala.domain.models.search.SearchData
 import com.example.digikala.data.repository.SearchRepositoryImp
 import com.example.digikala.utils.NetworkState
 import com.google.gson.Gson
@@ -20,8 +18,6 @@ import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.catch
 import kotlinx.coroutines.flow.onStart
 import kotlinx.coroutines.launch
-import kotlin.reflect.KProperty1
-import kotlin.reflect.full.memberProperties
 
 class SearchViewModel(val searchRepositoryImp: SearchRepositoryImp) : ViewModel() {
 

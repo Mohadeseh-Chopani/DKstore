@@ -2,9 +2,6 @@ package com.example.digikala.data.dataSource.local.ShoppingCard
 
 import com.example.digikala.data.dataSource.local.Dao
 import com.example.digikala.data.dataSource.local.ShoppingCardEntity
-import com.example.digikala.data.dataSource.local.UserEntity
-import com.example.digikala.data.dataSource.local.UserWithSoppingCard
-import com.example.digikala.data.models.product.Product
 import kotlinx.coroutines.flow.Flow
 
 class ShoppingCardDataSourceImp(val dao:Dao): ShoppingCardDataSource {

@@ -1,13 +1,10 @@
-package com.example.digikala.view
+package com.example.digikala.ui.viewModel
 
 import android.util.Log
-import androidx.lifecycle.LiveData
-import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
-import com.example.digikala.data.models.product.AttributeInformationData
-import com.example.digikala.data.models.product.Attributes
-import com.example.digikala.data.models.product.ProductPageData
+import com.example.digikala.domain.models.product.AttributeInformationData
+import com.example.digikala.domain.models.product.ProductPageData
 import com.example.digikala.data.repository.ProductRepositoryImp
 import com.example.digikala.utils.NetworkState
 import kotlinx.coroutines.flow.MutableStateFlow

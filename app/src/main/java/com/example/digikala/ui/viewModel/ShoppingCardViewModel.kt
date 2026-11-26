@@ -1,20 +1,13 @@
-package com.example.digikala.view
+package com.example.digikala.ui.viewModel
 
 import SessionManager
-import android.database.sqlite.SQLiteConstraintException
 import androidx.lifecycle.ViewModel
 import androidx.lifecycle.viewModelScope
 import com.example.digikala.data.dataSource.local.ShoppingCardEntity
-import com.example.digikala.data.dataSource.local.UserEntity
-import com.example.digikala.data.dataSource.local.UserWithSoppingCard
-import com.example.digikala.data.models.product.Product
 import com.example.digikala.data.repository.ShoppingCardRepositoryImp
-import com.example.digikala.utils.RegistrationState
-import kotlinx.coroutines.flow.Flow
 import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
-import kotlinx.coroutines.flow.asStateFlow
 import kotlinx.coroutines.flow.flatMapLatest
 import kotlinx.coroutines.flow.flowOf
 import kotlinx.coroutines.flow.stateIn
