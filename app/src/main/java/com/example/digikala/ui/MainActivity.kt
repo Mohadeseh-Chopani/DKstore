@@ -3,7 +3,6 @@
 package com.example.digikala.ui
 
 import android.annotation.SuppressLint
-import android.content.Context
 import android.os.Build
 import android.os.Bundle
 import android.util.Log
@@ -79,12 +78,7 @@ import androidx.compose.material3.Icon
 import androidx.compose.material3.IconButton
 import androidx.compose.material3.MaterialTheme
 import androidx.compose.material3.ModalBottomSheet
-import androidx.compose.material3.NavigationBar
-import androidx.compose.material3.NavigationBarItem
-import androidx.compose.material3.NavigationBarItemDefaults
-import androidx.compose.material3.Scaffold
 import androidx.compose.material3.Text
-import androidx.compose.material3.TopAppBar
 import androidx.compose.material3.rememberModalBottomSheetState
 import androidx.compose.runtime.Composable
 import androidx.compose.runtime.CompositionLocalProvider
@@ -105,6 +99,7 @@ import androidx.compose.ui.focus.FocusRequester
 import androidx.compose.ui.focus.focusRequester
 import androidx.compose.ui.graphics.Color
 import androidx.compose.ui.graphics.ColorFilter
+import androidx.compose.ui.graphics.SolidColor
 import androidx.compose.ui.layout.ContentScale
 import androidx.compose.ui.platform.LocalConfiguration
 import androidx.compose.ui.platform.LocalContext
@@ -125,15 +120,8 @@ import androidx.compose.ui.unit.dp
 import androidx.compose.ui.unit.sp
 import androidx.compose.ui.viewinterop.AndroidView
 import androidx.compose.ui.window.Dialog
-import androidx.navigation.NavController
-import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
-import androidx.navigation.NavType
-import androidx.navigation.compose.NavHost
-import androidx.navigation.compose.composable
-import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import androidx.navigation.navArgument
 import coil.ImageLoader
 import coil.compose.rememberAsyncImagePainter
 import coil.decode.ImageDecoderDecoder
@@ -175,7 +163,6 @@ import com.example.digikala.ui.theme.IconsUnSelected
 import com.example.digikala.ui.theme.LightBlue
 import com.example.digikala.ui.theme.LightGrayColor
 import com.example.digikala.ui.theme.MenuBackground
-import com.example.digikala.ui.theme.MenuItemColor
 import com.example.digikala.ui.theme.MenuItems
 import com.example.digikala.ui.theme.PrimaryColor
 import com.example.digikala.ui.theme.StarColor
@@ -200,6 +187,8 @@ import com.google.accompanist.pager.rememberPagerState
 import kotlinx.coroutines.delay
 import kotlinx.coroutines.launch
 import org.koin.androidx.viewmodel.ext.android.viewModel
+import com.example.digikala.ui.app.AppScaffold
+import com.example.digikala.ui.viewModel.MainViewModel
 import java.text.DecimalFormat
 import java.text.DecimalFormatSymbols
 import java.util.Locale
@@ -212,6 +201,7 @@ class MainActivity : ComponentActivity() {
     private val searchViewModel: SearchViewModel by viewModel()
     private val shoppingCardViewModel: ShoppingCardViewModel by viewModel()
     private val profileViewModel: ProfileViewModel by viewModel()
+    private val mainViewModel: MainViewModel by viewModel()
 
     @RequiresApi(Build.VERSION_CODES.P)
     override fun onCreate(savedInstanceState: Bundle?) {
@@ -228,209 +218,17 @@ class MainActivity : ComponentActivity() {
                     LocalProvider.LocalShoppingCardViewModel provides shoppingCardViewModel,
                     LocalProvider.LocalProfileViewModel provides profileViewModel
                 ) {
-                    Scaffold(
-                        modifier = Modifier
-                            .fillMaxSize(),
-                        containerColor = Color.White
-                    ) { innerPadding ->
-                        BaseStructure(
-                            modifier = Modifier.padding(innerPadding), homeViewModel
-                        )
-                    }
-                }
-            }
-        }
-    }
-}
-
-@RequiresApi(Build.VERSION_CODES.P)
-@OptIn(ExperimentalMaterial3Api::class)
-@Composable
-fun BaseStructure(modifier: Modifier = Modifier, homeViewModel: HomeViewModel) {
-    val navController = LocalProvider.LocalNavController.current
-    val context = LocalContext.current
-
-    CompositionLocalProvider(LocalLayoutDirection provides LayoutDirection.Rtl) {
-        Scaffold(
-            modifier = Modifier
-                .background(White)
-                .padding(top = 14.dp),
-            bottomBar = { BottomNavigationBar(navController, context = context) },
-            topBar = {
-                val route = currentRoute(navController)
-
-                when (route) {
-                    Const.HOME -> {
-                        Column {
-                            Spacer(modifier = Modifier.height(40.dp))
-                            searchBox()
-                        }
-                    }
-
-                    Const.PRODUCT_DETAILS -> {
-                        TopAppBar(
-                            title = { Text("") },
-                            navigationIcon = {
-                                IconButton(onClick = {
-                                    navController.popBackStack()
-                                }) {
-                                    Icon(Icons.Default.Close, contentDescription = "close icon")
-                                }
-                            }
-                        )
-                    }
-
-                    Const.TECHNICAL_INFORMATION -> {
-                        TopAppBar(
-                            title = { Text(Const.TECHNICAL_INFORMATION) },
-                            navigationIcon = {
-                                IconButton(onClick = {
-                                    navController.popBackStack()
-                                }) {
-                                    Icon(Icons.Default.ArrowForward, contentDescription = "Back Icon")
-                                }
-                            }
-                        )
-                    }
-
-                    "${Const.SHOW_MORE}/{query}" -> {
-                        TopAppBar(
-                            title = { Text(Const.SHOW_MORE) },
-                            navigationIcon = {
-                                IconButton(onClick = {
-                                    navController.popBackStack()
-                                }) {
-                                    Icon(Icons.Default.ArrowForward, contentDescription = "Back Icon")
-                                }
-                            }
-                        )
-                    }
-
-                    "${Const.SEARCH}/{query}" -> {
-                        Column {
-                            Spacer(modifier = Modifier.height(40.dp))
-
-                            searchBoxInSearchPage(
-//                onSearchStarted = { }
-                            )
-                        }
-                    }
-
-                    Const.PROFILE -> {
-                        TopAppBar(
-                            title = { Text("") },
-                            navigationIcon = {
-                                IconButton(onClick = {
-                                    navController.popBackStack()
-                                }) {
-//                                    Icon(Icons.Default.Close, contentDescription = "Close Icon")
-                                }
-                            }
-                        )
-                    }
-                }
-            }
-        ) { innerPadding ->
-            NavHost(
-                navController = navController,
-                startDestination = Const.HOME,
-                modifier = Modifier.padding(innerPadding)
-            ) {
-                composable(Const.HOME) { HomePage(homeViewModel) }
-                composable(
-                    "${Const.SHOW_MORE}/{query}",
-                    arguments = listOf(navArgument("query") { type = NavType.StringType })
-                ) { backStackEntry ->
-                    val query = backStackEntry.arguments?.getString("query")
-                    query?.let { ShowMorePage(it) }
-                }
-                composable(Const.PRODUCT_DETAILS) { ProductDetails() }
-                composable(Const.TECHNICAL_INFORMATION) { AttributeInformationPage() }
-                composable(Const.CATEGORIES) { CategoriesPage() }
-                composable(
-                    "${Const.SEARCH}/{query}",
-                    arguments = listOf(navArgument("query") { type = NavType.StringType })
-                ) { backStackEntry ->
-                    val query = backStackEntry.arguments?.getString("query")
-                    query?.let { SearchPage(it) }
-                }
-                composable(Const.SHOPPING_CART) { ShoppingCartPage() }
-                composable(Const.PROFILE) { AccountPage() }
-            }
-        }
-    }
-    Box(
-        modifier = Modifier.fillMaxWidth()
-
-    ) { }
-}
-
-@Composable
-fun currentRoute(navController: NavController): String? {
-    val entry = navController.currentBackStackEntryAsState().value
-    return entry?.destination?.route
-}
-
-@Composable
-fun BottomNavigationBar(navController: NavController, context: Context) {
-
-    // You can keep this logic to hide the bar on certain screens
-    if (currentRoute(navController) == Const.PRODUCT_DETAILS ||
-        currentRoute(navController) == "${Const.SEARCH}/{query}" ||
-        currentRoute(navController) == "${Const.SHOW_MORE}/{query}" ||
-        currentRoute(navController) == Const.TECHNICAL_INFORMATION
-    ) {
-        // Hides the bottom bar on the product details page
-        Log.d("MOX", "BottomNavigationBar: " + currentRoute(navController))
-    } else {
-        Spacer(
-            modifier = Modifier
-                .fillMaxWidth()
-                .height(1.dp)
-                .background(Color.DarkGray)
-        )
-        NavigationBar(
-            modifier = Modifier.fillMaxWidth(),
-            containerColor = White
-        ) {
-            val navBackStackEntry by navController.currentBackStackEntryAsState()
-            val currentDestination = navBackStackEntry?.destination
-
-            Log.i("MOX", "BottomNavigationBar: " + currentDestination)
-
-            BottomNavigationItem().bottomNavigationItem(context = context)
-                .forEachIndexed { index, navigationItem ->
-
-                    NavigationBarItem(
-                        selected = currentDestination?.hierarchy?.any { it.route == navigationItem.route } == true,
-                        label = {
-                            Text(
-                                navigationItem.label,
-                                fontFamily = MyCustomFont,
-                                fontWeight = FontWeight.Normal
-                            )
-                        },
-                        icon = {
-                            Icon(
-                                navigationItem.icon,
-                                contentDescription = navigationItem.label
-                            )
-                        },
-                        colors = NavigationBarItemDefaults.colors(
-                            unselectedIconColor = Color.DarkGray,
-                            selectedTextColor = Color.Black,
-                            unselectedTextColor = Color.DarkGray,
-                            indicatorColor = MenuItemColor
-                        ),
-                        onClick = {
-                            Log.e("MOX", "BottomNavigationBar: " + navigationItem.route)
-                            navController.navigate(navigationItem.route)
-                        }
+                    AppScaffold(
+                        homeViewModel = homeViewModel,
+                        mainViewModel = mainViewModel
                     )
                 }
+            }
         }
     }
 }
+
+
 
 @RequiresApi(Build.VERSION_CODES.P)
 @OptIn(ExperimentalPagerApi::class)
@@ -4818,7 +4616,7 @@ fun LogoutConfirmationDialog(
                                 contentColor = PrimaryColor
                             ),
                             border = ButtonDefaults.outlinedBorder.copy(
-                                brush = androidx.compose.ui.graphics.SolidColor(Color(0xFFE91E63))
+                                brush = SolidColor(Color(0xFFE91E63))
                             )
                         ) {
                             Text(
