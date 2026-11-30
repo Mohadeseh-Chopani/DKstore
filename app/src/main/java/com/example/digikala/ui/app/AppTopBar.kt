@@ -17,10 +17,7 @@ import androidx.compose.ui.unit.dp
 import com.example.digikala.ui.searchBox
 import com.example.digikala.ui.searchBoxInSearchPage
 
-/**
- * TopBar component for the main application scaffold.
- * Stateless and driven by TopBarState.
- */
+
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
 fun AppTopBar(

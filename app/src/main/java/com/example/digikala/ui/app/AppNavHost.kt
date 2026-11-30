@@ -20,10 +20,6 @@ import com.example.digikala.ui.SearchPage
 import com.example.digikala.ui.ShoppingCartPage
 import com.example.digikala.ui.ShowMorePage
 
-/**
- * Main application navigation graph.
- * Separated from Scaffolding UI to adhere to Single Responsibility Principle.
- */
 @RequiresApi(Build.VERSION_CODES.P)
 @Composable
 fun AppNavHost(

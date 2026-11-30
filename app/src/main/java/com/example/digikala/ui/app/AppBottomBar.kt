@@ -34,9 +34,7 @@ import com.example.digikala.utils.BottomNavigationItem
 import com.example.digikala.utils.Const
 import com.example.digikala.utils.MyCustomFont
 
-/**
- * Creates and remembers bottom navigation items, avoiding recreation on every recomposition.
- */
+
 @Composable
 fun rememberBottomNavItems(): List<BottomNavigationItem> {
     val home = stringResource(R.string.home)
@@ -55,9 +53,7 @@ fun rememberBottomNavItems(): List<BottomNavigationItem> {
     }
 }
 
-/**
- * Stateful wrapper for bottom navigation.
- */
+
 @Composable
 fun AppBottomBar(
     navController: NavController,
@@ -84,11 +80,6 @@ fun AppBottomBar(
     )
 }
 
-/**
- * Pure Stateless BottomBar content:
- * - Independent of NavController & Context
- * - 100% testable and previewable
- */
 @Composable
 fun AppBottomBarContent(
     currentDestination: NavDestination?,

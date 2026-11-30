@@ -24,11 +24,7 @@ import com.example.digikala.ui.viewModel.HomeViewModel
 import com.example.digikala.ui.viewModel.MainViewModel
 import com.example.digikala.utils.LocalProvider
 
-/**
- * Stateful AppScaffold composable.
- * - Bridges Navigation, MainViewModel and AppScaffoldContent.
- * - Handles synchronization of backstack route to MainViewModel.
- */
+
 @RequiresApi(Build.VERSION_CODES.P)
 @Composable
 fun AppScaffold(
@@ -69,10 +65,7 @@ fun AppScaffold(
     }
 }
 
-/**
- * Pure Stateless App Scaffold.
- * - 100% testable and usable in Compose Previews.
- */
+
 @Composable
 fun AppScaffoldContent(
     modifier: Modifier = Modifier,
