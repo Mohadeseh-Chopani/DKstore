@@ -87,22 +87,3 @@ fun AppScaffoldContent(
         }
     }
 }
-
-/**
- * Backward compatibility alias for BaseStructure
- */
-@RequiresApi(Build.VERSION_CODES.P)
-@Composable
-fun BaseStructure(
-    modifier: Modifier = Modifier,
-    homeViewModel: HomeViewModel,
-    mainViewModel: MainViewModel = viewModel(),
-    navController: NavHostController = LocalProvider.LocalNavController.current
-) {
-    AppScaffold(
-        modifier = modifier,
-        homeViewModel = homeViewModel,
-        mainViewModel = mainViewModel,
-        navController = navController
-    )
-}
