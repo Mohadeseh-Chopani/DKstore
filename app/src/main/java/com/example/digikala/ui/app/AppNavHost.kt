@@ -13,7 +13,7 @@ import com.example.digikala.utils.Const
 import com.example.digikala.ui.AccountPage
 import com.example.digikala.ui.AttributeInformationPage
 import com.example.digikala.ui.CategoriesPage
-import com.example.digikala.ui.HomePage
+import com.example.digikala.ui.home.HomePage
 import com.example.digikala.ui.viewModel.HomeViewModel
 import com.example.digikala.ui.ProductDetails
 import com.example.digikala.ui.SearchPage
