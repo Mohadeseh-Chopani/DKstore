@@ -10,6 +10,7 @@ import com.example.digikala.data.dataSource.remote.HomePageDataSourceImp
 import com.example.digikala.data.dataSource.remote.ProductDataSourceImp
 import com.example.digikala.data.dataSource.remote.SearchDataSourceImp
 import com.example.digikala.data.repository.CategoriesRepositoryImp
+import com.example.digikala.data.repository.HomeRepository
 import com.example.digikala.data.repository.HomeRepositoryImp
 import com.example.digikala.data.repository.ProductRepositoryImp
 import com.example.digikala.data.repository.ProfileRepositoryImp
@@ -25,6 +26,7 @@ import com.example.digikala.ui.viewModel.ShoppingCardViewModel
 import com.example.digikala.ui.viewModel.MainViewModel
 import org.koin.android.ext.koin.androidContext
 import org.koin.android.ext.koin.androidLogger
+import org.koin.androidx.viewmodel.dsl.viewModel
 import org.koin.androidx.viewmodel.dsl.viewModelOf
 import org.koin.core.context.startKoin
 import org.koin.core.module.dsl.factoryOf
@@ -47,8 +49,8 @@ class MyApp: Application() {
 
             //home page
             factoryOf(::HomePageDataSourceImp)
-            factoryOf(::HomeRepositoryImp)
-            viewModelOf(::HomeViewModel)
+            factory<HomeRepository> { HomeRepositoryImp(get()) }
+            viewModel { HomeViewModel(homeRepository = get()) }
 
             //product page
             factoryOf(::ProductDataSourceImp)
