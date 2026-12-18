@@ -9,7 +9,11 @@ plugins {
 
 android {
     namespace = "com.example.digikala"
-    compileSdk = 36
+    compileSdk {
+        version = release(37) {
+            minorApiLevel = 1
+        }
+    }
 
     defaultConfig {
         applicationId = "com.example.digikala"
