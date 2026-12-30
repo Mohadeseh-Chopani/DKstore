@@ -14,7 +14,6 @@ import androidx.compose.material3.TopAppBar
 import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.unit.dp
-import com.example.digikala.ui.searchBox
 import com.example.digikala.ui.searchBoxInSearchPage
 
 
@@ -24,19 +23,11 @@ fun AppTopBar(
     topBarState: TopBarState,
     onBackClick: () -> Unit,
     modifier: Modifier = Modifier,
-    homeSearchContent: @Composable () -> Unit = { searchBox() },
     searchPageContent: @Composable () -> Unit = { searchBoxInSearchPage() }
 ) {
     when (topBarState) {
         is TopBarState.Hidden -> {
             // Nothing rendered
-        }
-
-        is TopBarState.HomeSearch -> {
-            Column(modifier = modifier) {
-                Spacer(modifier = Modifier.height(40.dp))
-                homeSearchContent()
-            }
         }
 
         is TopBarState.SearchPageBar -> {

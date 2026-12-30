@@ -15,7 +15,7 @@ class MainViewModel : ViewModel() {
         AppUiState(
             currentRoute = Const.HOME,
             isBottomBarVisible = true,
-            topBarState = TopBarState.HomeSearch
+            topBarState = TopBarState.Hidden
         )
     )
     val uiState: StateFlow<AppUiState> = _uiState.asStateFlow()
@@ -43,7 +43,7 @@ class MainViewModel : ViewModel() {
 
     fun getTopBarStateForRoute(route: String?): TopBarState {
         return when (route) {
-            Const.HOME -> TopBarState.HomeSearch
+            Const.HOME -> TopBarState.Hidden
             Const.PRODUCT_DETAILS -> TopBarState.TitleWithClose("")
             Const.TECHNICAL_INFORMATION -> TopBarState.TitleWithBack(Const.TECHNICAL_INFORMATION)
             "${Const.SHOW_MORE}/{query}" -> TopBarState.TitleWithBack(Const.SHOW_MORE)

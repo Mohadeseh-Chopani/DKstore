@@ -2,10 +2,17 @@ package com.example.digikala.ui.home
 
 import android.os.Build
 import androidx.annotation.RequiresApi
+import androidx.compose.animation.AnimatedVisibility
+import androidx.compose.animation.core.tween
+import androidx.compose.animation.fadeIn
+import androidx.compose.animation.fadeOut
+import androidx.compose.animation.slideInVertically
+import androidx.compose.animation.slideOutVertically
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
 import androidx.compose.foundation.layout.Column
+import androidx.compose.foundation.layout.PaddingValues
 import androidx.compose.foundation.layout.Spacer
 import androidx.compose.foundation.layout.fillMaxSize
 import androidx.compose.foundation.layout.fillMaxWidth
@@ -20,10 +27,13 @@ import androidx.compose.material3.ButtonDefaults
 import androidx.compose.material3.CircularProgressIndicator
 import androidx.compose.material3.Text
 import androidx.compose.runtime.Composable
+import androidx.compose.runtime.derivedStateOf
 import androidx.compose.runtime.getValue
 import androidx.compose.runtime.remember
 import androidx.compose.ui.Alignment
 import androidx.compose.ui.Modifier
+import androidx.compose.ui.draw.clipToBounds
+import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.platform.testTag
 import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.text.style.TextAlign
@@ -46,6 +56,7 @@ import com.example.digikala.ui.RowProductList7
 import com.example.digikala.ui.RowProductList8
 import com.example.digikala.ui.productSliderSellingAndSales
 import com.example.digikala.ui.productSliderTrending
+import com.example.digikala.ui.searchBox
 import com.example.digikala.ui.theme.DigikalaTheme
 import com.example.digikala.ui.theme.LightGrayColor
 import com.example.digikala.ui.theme.PrimaryColor
@@ -54,11 +65,16 @@ import com.example.digikala.ui.viewModel.HomeViewModel
 import com.example.digikala.utils.MyCustomFont
 import com.google.accompanist.pager.ExperimentalPagerApi
 
+private val SEARCH_BAR_HEIGHT = 50.dp
+private val SEARCH_HEADER_VERTICAL_PADDING = 8.dp
+private val SEARCH_HEADER_TOTAL_HEIGHT = SEARCH_BAR_HEIGHT + (SEARCH_HEADER_VERTICAL_PADDING * 2)
+
 object HomeTestTags {
     const val LOADING = "home_loading"
     const val ERROR = "home_error"
     const val RETRY_BUTTON = "home_retry_button"
     const val FEED_LIST = "home_feed_list"
+    const val SEARCH_HEADER = "home_search_header"
 }
 
 @RequiresApi(Build.VERSION_CODES.P)
@@ -87,7 +103,8 @@ fun HomePageContent(
     homeState: HomeScreenState,
     modifier: Modifier = Modifier,
     listState: LazyListState = rememberLazyListState(),
-    onRetry: (() -> Unit)? = null
+    onRetry: (() -> Unit)? = null,
+    searchBoxContent: @Composable () -> Unit = { searchBox() }
 ) {
     val errorMessage = homeState.error
 
@@ -105,11 +122,62 @@ fun HomePageContent(
         }
 
         homeState.sections.isNotEmpty() -> {
-            HomeFeedList(
-                sections = homeState.sections,
-                listState = listState,
+            Box(
                 modifier = modifier
-            )
+                    .fillMaxSize()
+                    .clipToBounds()
+            ) {
+                HomeFeedList(
+                    sections = homeState.sections,
+                    listState = listState,
+                    contentPadding = PaddingValues(top = SEARCH_HEADER_TOTAL_HEIGHT)
+                )
+
+                HomeSearchHeader(
+                    listState = listState,
+                    searchBoxContent = searchBoxContent,
+                    modifier = Modifier.align(Alignment.TopCenter)
+                )
+            }
+        }
+    }
+}
+
+private const val SEARCH_ANIMATION_DURATION_MS = 150
+
+@Composable
+private fun HomeSearchHeader(
+    listState: LazyListState,
+    searchBoxContent: @Composable () -> Unit,
+    modifier: Modifier = Modifier
+) {
+    val showThresholdPx = with(LocalDensity.current) {
+        SEARCH_HEADER_TOTAL_HEIGHT.roundToPx()
+    }
+    val isAtTop by remember(listState, showThresholdPx) {
+        derivedStateOf {
+            listState.firstVisibleItemIndex == 0 &&
+                listState.firstVisibleItemScrollOffset < showThresholdPx
+        }
+    }
+
+    AnimatedVisibility(
+        visible = isAtTop,
+        enter = fadeIn(animationSpec = tween(durationMillis = SEARCH_ANIMATION_DURATION_MS)) +
+            slideInVertically(animationSpec = tween(durationMillis = SEARCH_ANIMATION_DURATION_MS)) { -it },
+        exit = fadeOut(animationSpec = tween(durationMillis = SEARCH_ANIMATION_DURATION_MS)) +
+            slideOutVertically(animationSpec = tween(durationMillis = SEARCH_ANIMATION_DURATION_MS)) { -it },
+        modifier = modifier
+            .fillMaxWidth()
+            .testTag(HomeTestTags.SEARCH_HEADER)
+    ) {
+        Box(
+            modifier = Modifier
+                .fillMaxWidth()
+                .background(White)
+                .padding(vertical = SEARCH_HEADER_VERTICAL_PADDING)
+        ) {
+            searchBoxContent()
         }
     }
 }
@@ -176,10 +244,12 @@ private fun HomeErrorState(
 private fun HomeFeedList(
     sections: List<HomeFeedSection>,
     listState: LazyListState,
-    modifier: Modifier = Modifier
+    modifier: Modifier = Modifier,
+    contentPadding: PaddingValues = PaddingValues(0.dp)
 ) {
     LazyColumn(
         state = listState,
+        contentPadding = contentPadding,
         modifier = modifier
             .fillMaxSize()
             .testTag(HomeTestTags.FEED_LIST)
